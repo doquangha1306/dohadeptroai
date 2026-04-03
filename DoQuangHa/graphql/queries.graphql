@@ -1,0 +1,52 @@
+# =========================
+# BAGISTO HEADLESS - QUERY MẪU
+# =========================
+# Ghi chú: Tùy phiên bản Bagisto Headless, tên field có thể khác.
+# Hãy mở tab "Docs" trong /graphql để xác nhận tên query/field tương ứng.
+
+# Query 1: Danh sách Categories (id, name, slug)
+query Categories {
+  categories {
+    id
+    name
+    slug
+  }
+}
+
+# Query 2: 05 sản phẩm mới nhất (id, name, price, description, url_key)
+# Nếu API của bạn không hỗ trợ sort/page ở server, có thể lấy danh sách rồi cắt 5 phần tử ở frontend.
+query LatestProducts {
+  products {
+    id
+    name
+    price
+    description
+    url_key
+    created_at
+  }
+}
+
+# Query 3 (Nâng cao): Lọc đúng 03 sản phẩm có tên chứa HọTênSV
+# Ví dụ biến keyword = "NguyenBaNhan_"
+query ProductsByStudentName($keyword: String!) {
+  products {
+    id
+    name
+    price
+    url_key
+  }
+}
+
+# Nếu schema hỗ trợ filters, dùng bản bên dưới (tham khảo):
+# query ProductsByStudentName($keyword: String!) {
+#   products(filters: { name: { like: $keyword } }) {
+#     id
+#     name
+#     price
+#     url_key
+#   }
+# }
+# Variables:
+# {
+#   "keyword": "%DoQuangHa_%"
+# }
